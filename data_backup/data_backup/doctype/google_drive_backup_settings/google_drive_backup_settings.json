@@ -1,0 +1,125 @@
+{
+    "actions": [],
+    "allow_events_in_timeline": 0,
+    "allow_header_tearsheet": 0,
+    "allow_import": 0,
+    "allow_rename": 0,
+    "autoname": "Prompt",
+    "creation": "2026-01-28 23:36:00.000000",
+    "docstatus": 0,
+    "doctype": "DocType",
+    "editable_grid": 1,
+    "engine": "InnoDB",
+    "field_order": [
+        "enabled",
+        "sb_setup",
+        "setup_guide",
+        "service_account_json",
+        "folder_id",
+        "sb_backup_options",
+        "backup_database",
+        "backup_public_files",
+        "backup_private_files",
+        "sb_status",
+        "last_backup_on",
+        "backup_now"
+    ],
+    "fields": [
+        {
+            "default": "0",
+            "fieldname": "enabled",
+            "fieldtype": "Check",
+            "label": "Enabled"
+        },
+        {
+            "fieldname": "sb_setup",
+            "fieldtype": "Section Break",
+            "label": "Connection Setup"
+        },
+        {
+            "fieldname": "setup_guide",
+            "fieldtype": "HTML",
+            "label": "Setup Guide",
+            "options": "<h3>How to Setup:</h3>\n<ol>\n  <li>Create a <b>Service Account</b> in Google Cloud Console.</li>\n  <li>Generate a <b>JSON Key</b> and paste it below.</li>\n  <li>Create a folder in Google Drive and <b>Share</b> it with the Service Account email.</li>\n  <li>Copy the <b>Folder ID</b> from the URL and paste it below.</li>\n</ol>"
+        },
+        {
+            "description": "Paste the content of your Google Service Account JSON key file here.",
+            "fieldname": "service_account_json",
+            "fieldtype": "Code",
+            "label": "Service Account JSON",
+            "options": "JSON"
+        },
+        {
+            "description": "The Folder ID from your Google Drive URL (e.g., 1abc123...)",
+            "fieldname": "folder_id",
+            "fieldtype": "Data",
+            "label": "Google Drive Folder ID"
+        },
+        {
+            "fieldname": "sb_backup_options",
+            "fieldtype": "Section Break",
+            "label": "Backup Options"
+        },
+        {
+            "default": "1",
+            "fieldname": "backup_database",
+            "fieldtype": "Check",
+            "label": "Backup Database"
+        },
+        {
+            "default": "1",
+            "fieldname": "backup_public_files",
+            "fieldtype": "Check",
+            "label": "Backup Public Files"
+        },
+        {
+            "default": "1",
+            "fieldname": "backup_private_files",
+            "fieldtype": "Check",
+            "label": "Backup Private Files"
+        },
+        {
+            "fieldname": "sb_status",
+            "fieldtype": "Section Break",
+            "label": "Status"
+        },
+        {
+            "fieldname": "last_backup_on",
+            "fieldtype": "Datetime",
+            "label": "Last Backup On",
+            "read_only": 1
+        },
+        {
+            "depends_on": "eval:doc.enabled==1",
+            "fieldname": "backup_now",
+            "fieldtype": "Button",
+            "label": "Backup Now",
+            "options": "backup_now"
+        }
+    ],
+    "index_web_pages_for_search": 1,
+    "issingle": 1,
+    "links": [],
+    "modified": "2026-01-28 23:40:00.000000",
+    "modified_by": "Administrator",
+    "module": "Data Backup",
+    "name": "Google Drive Backup Settings",
+    "owner": "Administrator",
+    "permissions": [
+        {
+            "create": 1,
+            "delete": 1,
+            "email": 1,
+            "export": 1,
+            "print": 1,
+            "read": 1,
+            "report": 1,
+            "role": "System Manager",
+            "share": 1,
+            "write": 1
+        }
+    ],
+    "sort_field": "modified",
+    "sort_order": "DESC",
+    "states": []
+}

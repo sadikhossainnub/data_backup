@@ -148,23 +148,11 @@ app_license = "mit"
 # Scheduled Tasks
 # ---------------
 
-# scheduler_events = {
-# 	"all": [
-# 		"data_backup.tasks.all"
-# 	],
-# 	"daily": [
-# 		"data_backup.tasks.daily"
-# 	],
-# 	"hourly": [
-# 		"data_backup.tasks.hourly"
-# 	],
-# 	"weekly": [
-# 		"data_backup.tasks.weekly"
-# 	],
-# 	"monthly": [
-# 		"data_backup.tasks.monthly"
-# 	],
-# }
+scheduler_events = {
+	"hourly": [
+		"data_backup.tasks.take_backup_and_upload"
+	],
+}
 
 # Testing
 # -------
